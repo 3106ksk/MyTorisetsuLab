@@ -7,6 +7,6 @@ class User < ApplicationRecord
   has_many :goals, dependent: :destroy
   has_many :learning_skills, dependent: :destroy
 
-  validates :account_name, presence: true, length: { maximum: 50 }
+  validates :account_name, presence: true, length: { maximum: 50 }, uniqueness: true
   validates :email, length: { maximum: 255 }
 end
