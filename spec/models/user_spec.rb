@@ -33,6 +33,16 @@ RSpec.describe User, type: :model do
         expect(user).not_to be_valid
       end
     end
+
+    context "既に存在しているユーザー名の場合" do
+      it "無効となり、ユーザー名にエラーが付く" do
+        create(:user, account_name: "demo")
+        user = build(:user, account_name: "demo")
+
+        expect(user).not_to be_valid
+        expect(user.errors[:account_name]).to be_present
+      end
+    end
   end
 
   describe "メールアドレスのバリデーション" do
