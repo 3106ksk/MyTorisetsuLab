@@ -26,6 +26,32 @@ RSpec.describe "User registrations", type: :request do
       end
     end
 
+    context "既に存在しているユーザー名の場合" do
+      let!(:registered_user) { create(:user, account_name: "demo") }
+
+      it "ユーザーを作成せず、ユーザー名の欄にエラーを表示し、入力した内容を残す" do
+        expect {
+          post user_registration_path, params: {
+            user: {
+              account_name: registered_user.account_name,
+              email: "new@example.com",
+              password: "Password123!",
+              password_confirmation: "Password123!"
+            }
+          }
+        }.not_to change(User, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+
+        account_name_field = response.parsed_body.at_css('input[name="user[account_name]"]')
+        email_field = response.parsed_body.at_css('input[name="user[email]"]')
+
+        expect(response.parsed_body.at_css("#account_name-error").text).to include("ユーザー名はすでに存在します")
+        expect(account_name_field["value"]).to eq("demo")
+        expect(email_field["value"]).to eq("new@example.com")
+      end
+    end
+
     context "メールアドレスの形式とアカウント名が不正な場合" do
       it "登録エラーを表示する" do
         post user_registration_path, params: {
