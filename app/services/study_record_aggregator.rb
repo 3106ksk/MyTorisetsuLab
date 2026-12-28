@@ -27,6 +27,7 @@ class StudyRecordAggregator
     goal.study_records
         .evaluated
         .where(started_at: period)
+        .order(started_at: :asc)
         .includes(:evaluation, :insights, :learning_skill)
   end
 end
