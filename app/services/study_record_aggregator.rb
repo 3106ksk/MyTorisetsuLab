@@ -12,8 +12,9 @@ class StudyRecordAggregator
     study_records = study_records_in_period.to_a
     focus_options = FocusOption.display_order.to_a
 
-    focus_options.map do |option|
+    focus_options.filter_map do |option|
       records = study_records.select { |record| record.evaluation.focus_option_id == option.id }
+      next if records.empty?
 
       { focus_option: option, records: records }
     end
