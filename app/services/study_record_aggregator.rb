@@ -9,7 +9,14 @@ class StudyRecordAggregator
   end
 
   def call
-    study_records_in_period
+    study_records = study_records_in_period.to_a
+    focus_options = FocusOption.display_order.to_a
+
+    focus_options.map do |option|
+      records = study_records.select { |record| record.evaluation.focus_option_id == option.id }
+
+      { focus_option: option, records: records }
+    end
   end
 
   private
