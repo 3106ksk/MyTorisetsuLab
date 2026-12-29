@@ -412,7 +412,7 @@ ja:
       new_goal: 次の目標を設定する
       histories_title: 1週間の学習記録
       past_histories_title: 過去の学習記録
-      histories_description: 集中できた日の学習Tipsや気づきを見返す
+      histories_description: 集中できた日の工夫や気づきを見返す
     edit:
       title: 目標を編集する
       submit: 更新する
