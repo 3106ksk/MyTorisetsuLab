@@ -2,11 +2,15 @@ class HistoriesController < ApplicationController
   before_action :set_goal, only: [ :index ]
 
   def index
-    if @goal.active?
-      @period = Date.current.in_time_zone.all_week
+    if params[:period]
+      @date = params[:period].to_date
+    elsif @goal.active?
+      @date = Date.current
     else
-      @period = @goal.completed_at.in_time_zone.all_week
+      @date = @goal.completed_at
     end
+
+    @period = @date.in_time_zone.all_week
 
     @study_record_summary = StudyRecordAggregator.call(goal: @goal, period: @period)
   end
