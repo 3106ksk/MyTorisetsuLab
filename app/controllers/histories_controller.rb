@@ -1,10 +1,18 @@
 class HistoriesController < ApplicationController
+  before_action :set_goal, only: [ :index ]
+
   def index
-    @records_by_date =
-      history_records
-        .recent_first
-        .group_by { |record| record.started_at.to_date }
-        .transform_values { |records| records.reverse }
+    if @goal.active?
+      @data = StudyRecordAggregator.call(
+        goal: @goal,
+        period: Date.current.in_time_zone.all_week
+      )
+    else
+      @data = StudyRecordAggregator.call(
+        goal: @goal,
+        period: @goal.completed_at.in_time_zone.all_week
+      )
+    end
   end
 
   def show
@@ -17,6 +25,10 @@ class HistoriesController < ApplicationController
   end
 
   private
+
+  def set_goal
+    @goal = current_user.goals.find(params[:goal_id])
+  end
 
   def history_records
     current_user.study_records.evaluated
