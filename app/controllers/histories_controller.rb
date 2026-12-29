@@ -3,16 +3,12 @@ class HistoriesController < ApplicationController
 
   def index
     if @goal.active?
-      @data = StudyRecordAggregator.call(
-        goal: @goal,
-        period: Date.current.in_time_zone.all_week
-      )
+      @period = Date.current.in_time_zone.all_week
     else
-      @data = StudyRecordAggregator.call(
-        goal: @goal,
-        period: @goal.completed_at.in_time_zone.all_week
-      )
+      @period = @goal.completed_at.in_time_zone.all_week
     end
+
+    @study_record_summary = StudyRecordAggregator.call(goal: @goal, period: @period)
   end
 
   def show
