@@ -5,6 +5,11 @@
     <h1><%= t(".title") %></h1>
     <p><%= l(@period.begin.to_date, format: :record_weekday) %>〜<%= l(@period.end.to_date, format: :record_weekday) %></p>
 
+    <nav class="button-row" aria-label="<%= t(".week_switch") %>">
+      <%= week_switch_button(t(".previous_week"), @period.begin.to_date - 7) %>
+      <%= week_switch_button(t(".next_week"), @period.begin.to_date + 7) %>
+    </nav>
+
     <% if @study_record_summary[:groups].any? %>
       <p><%= t(".total", count: @study_record_summary[:total_count]) %></p>
 

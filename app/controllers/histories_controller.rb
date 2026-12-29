@@ -2,13 +2,19 @@ class HistoriesController < ApplicationController
   before_action :set_goal, only: [ :index ]
 
   def index
-    if @goal.active?
-      @period = Date.current.in_time_zone.all_week
+    if params[:period]
+      @date = params[:period].to_date
+      raise ActiveRecord::RecordNotFound unless viewable_dates.include?(@date)
     else
-      @period = @goal.completed_at.in_time_zone.all_week
+      @date = latest_date
     end
 
+    @period = @date.in_time_zone.all_week
+    @viewable_dates = viewable_dates
+
     @study_record_summary = StudyRecordAggregator.call(goal: @goal, period: @period)
+  rescue Date::Error
+    raise ActiveRecord::RecordNotFound
   end
 
   def show
@@ -24,6 +30,18 @@ class HistoriesController < ApplicationController
 
   def set_goal
     @goal = current_user.goals.find(params[:goal_id])
+  end
+
+  def viewable_dates
+    @goal.created_at.to_date.beginning_of_week..latest_date.end_of_week
+  end
+
+  def latest_date
+    if @goal.active?
+      Date.current
+    else
+      @goal.completed_at.to_date
+    end
   end
 
   def history_records
