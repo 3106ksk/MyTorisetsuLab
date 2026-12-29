@@ -261,9 +261,9 @@ ja:
       skills_title: この目標で使う Tips
       skills_description: 使う Tips を設定する
       skills_unavailable: 目標を設定すると、使う Tips を選べます
-      reflections_title: 週の振り返り
-      reflections_description: 1週間ごとに、使った Tips を振り返る
-      reflections_unavailable: 目標を決めると、週の振り返りを始められます
+      histories_title: 1週間の学習記録
+      histories_description: 集中できた日の工夫や気づきを見返す
+      histories_unavailable: 目標を設定すると、学習記録を見返せます
   weekly_reflections:
     flow:
       choose: 選ぶ
@@ -410,8 +410,9 @@ ja:
       destroy_confirm: "「%{name}」と、紐づく学習記録%{count}件を削除します。この操作は取り消せません。"
       destroy_confirm_without_records: "「%{name}」を削除します。この操作は取り消せません。"
       new_goal: 次の目標を設定する
-      reflections_title: 週の振り返り
-      reflections_description: 1週間ごとに、使った Tips を振り返る
+      histories_title: 1週間の学習記録
+      past_histories_title: 過去の学習記録
+      histories_description: 集中できた日の学習Tipsや気づきを見返す
     edit:
       title: 目標を編集する
       submit: 更新する
@@ -516,10 +517,11 @@ ja:
     start_label: 学習を開始できた
   histories:
     index:
-      title: 学習履歴
-      duration_html: "予定%{planned}分 / 実際%{actual}分"
-      detail: 詳細
-      empty: 保存された学習記録はありません。
+      title: 1週間の学習記録
+      total: 学習 %{count}回
+      count: "%{count}回"
+      learning_skill: 使った Tips
+      empty: この週の学習記録はありません
     show:
       not_found: その学習記録は見つかりませんでした。
   study_records:

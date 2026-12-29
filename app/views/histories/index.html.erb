@@ -3,38 +3,33 @@
 <div class="page">
   <div class="form-shell">
     <h1><%= t(".title") %></h1>
+    <p><%= l(@period.begin.to_date, format: :record_weekday) %>〜<%= l(@period.end.to_date, format: :record_weekday) %></p>
 
-    <% if @records_by_date.any? %>
-      <% @records_by_date.each do |date, records| %>
+    <% if @study_record_summary[:groups].any? %>
+      <p><%= t(".total", count: @study_record_summary[:total_count]) %></p>
+
+      <% @study_record_summary[:groups].each do |group| %>
         <section class="section">
-          <h2 class="section-title"><%= l(date, format: :record) %></h2>
+          <h2 class="section-title"><%= group[:focus_option].label %> <%= t(".count", count: group[:count]) %></h2>
 
-          <div class="ledger">
-            <% records.each do |record| %>
-              <%= link_to history_path(record), class: "ledger-row" do %>
-                <span class="ledger-body">
-                  <span class="rank-inline">
-                    <%= render "shared/rank_stamp", rank: record.rank, size_class: "stamp-size-s" %>
-                    <strong><%= record.activity %></strong>
-                  </span>
-                  <span class="small">
-                    <%= t(
-                      ".duration_html",
-                      planned: tag.span(record.planned_minutes, class: "num"),
-                      actual: tag.span(record.actual_minutes, class: "num")
-                    ) %>
-                  </span>
-                </span>
-
-                <span class="ledger-meta">
-                  <time datetime="<%= record.started_at.iso8601 %>">
-                    <%= l(record.started_at, format: :clock) %>
-                  </time>
-                  <span class="detail-cue"><%= t(".detail") %></span>
-                </span>
-              <% end %>
+          <ul class="ledger">
+            <% group[:records].each do |record| %>
+              <% insights_by_kind = record.insights.index_by(&:kind) %>
+              <li class="ledger-row">
+                <div class="ledger-body">
+                  <time datetime="<%= record.started_at.iso8601 %>"><%= l(record.started_at.to_date, format: :record_weekday) %></time>
+                  <strong><%= record.activity %></strong>
+                  <% if record.learning_skill %>
+                    <p class="small"><%= t(".learning_skill") %>：<%= record.learning_skill.name %></p>
+                  <% end %>
+                  <% %w[went_well to_improve].each do |kind| %>
+                    <% next unless insights_by_kind[kind] %>
+                    <p class="small"><%= t("insight_tags.#{kind}") %>：<%= insights_by_kind[kind].body %></p>
+                  <% end %>
+                </div>
+              </li>
             <% end %>
-          </div>
+          </ul>
         </section>
       <% end %>
     <% else %>
