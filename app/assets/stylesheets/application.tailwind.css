@@ -2008,6 +2008,13 @@
     background: var(--color-green-tint);
   }
 
+  .btn[aria-disabled="true"] {
+    border-color: var(--color-line-control);
+    background: transparent;
+    color: var(--color-ink-400);
+    cursor: default;
+  }
+
   .error-banner {
     border: var(--border-box);
     border-color: var(--color-error-600);

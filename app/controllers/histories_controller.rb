@@ -10,6 +10,7 @@ class HistoriesController < ApplicationController
     end
 
     @period = @date.in_time_zone.all_week
+    @viewable_dates = viewable_dates
 
     @study_record_summary = StudyRecordAggregator.call(goal: @goal, period: @period)
   rescue Date::Error
