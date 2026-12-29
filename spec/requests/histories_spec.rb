@@ -32,31 +32,118 @@ RSpec.describe "Histories", type: :request do
       travel_to(Time.zone.local(2026, 11, 4, 12, 0, 0)) { example.run }
     end
 
-    context "進行中の目標の場合" do
-      it "今週の学習だけを表示する" do
-        goal = create(:goal, user: user)
-        create_evaluated_record(goal: goal, activity: "今週の学習", started_at: Time.zone.local(2026, 11, 3, 9, 0, 0))
-        create_evaluated_record(goal: goal, activity: "前の週の学習", started_at: Time.zone.local(2026, 10, 28, 9, 0, 0))
+    context "週を指定しない場合" do
+      context "進行中の目標" do
+        it "今週の学習だけを表示する" do
+          goal = create(:goal, user: user)
+          create_evaluated_record(goal: goal, activity: "今週の学習", started_at: Time.zone.local(2026, 11, 3, 9, 0, 0))
+          create_evaluated_record(goal: goal, activity: "前の週の学習", started_at: Time.zone.local(2026, 10, 28, 9, 0, 0))
 
-        get goal_histories_path(goal)
+          get goal_histories_path(goal)
 
-        expect(response).to have_http_status(:ok)
-        expect(response.body).to include("今週の学習")
-        expect(response.body).not_to include("前の週の学習")
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include("今週の学習")
+          expect(response.body).not_to include("前の週の学習")
+        end
+      end
+
+      context "完了済みの目標" do
+        it "完了した週の学習だけを表示する" do
+          goal = create(:goal, :completed, user: user, completed_at: Time.zone.local(2026, 10, 14, 21, 0, 0))
+          create_evaluated_record(goal: goal, activity: "完了した週の学習", started_at: Time.zone.local(2026, 10, 13, 9, 0, 0))
+          create_evaluated_record(goal: goal, activity: "その前の週の学習", started_at: Time.zone.local(2026, 10, 7, 9, 0, 0))
+
+          get goal_histories_path(goal)
+
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include("完了した週の学習")
+          expect(response.body).not_to include("その前の週の学習")
+        end
       end
     end
 
-    context "完了済みの目標の場合" do
-      it "完了した週の学習だけを表示する" do
-        goal = create(:goal, :completed, user: user, completed_at: Time.zone.local(2026, 10, 14, 21, 0, 0))
-        create_evaluated_record(goal: goal, activity: "完了した週の学習", started_at: Time.zone.local(2026, 10, 13, 9, 0, 0))
-        create_evaluated_record(goal: goal, activity: "その前の週の学習", started_at: Time.zone.local(2026, 10, 7, 9, 0, 0))
+    context "表示できる週を指定した場合" do
+      context "進行中の目標" do
+        # 10/14（水）に作成。作成した週は 10/12（月）〜10/18（日）
+        let(:goal) { create(:goal, user: user, created_at: Time.zone.local(2026, 10, 14, 12, 0, 0)) }
 
-        get goal_histories_path(goal)
+        it "指定した週の学習だけを表示する" do
+          create_evaluated_record(goal: goal, activity: "今週の学習", started_at: Time.zone.local(2026, 11, 3, 9, 0, 0))
+          create_evaluated_record(goal: goal, activity: "指定した週の学習", started_at: Time.zone.local(2026, 10, 28, 9, 0, 0))
 
-        expect(response).to have_http_status(:ok)
-        expect(response.body).to include("完了した週の学習")
-        expect(response.body).not_to include("その前の週の学習")
+          get goal_histories_path(goal, period: "2026-10-26")
+
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include("指定した週の学習")
+          expect(response.body).not_to include("今週の学習")
+        end
+
+        it "作成した週の月曜日が作成日より前でも、その週の学習を表示する" do
+          create_evaluated_record(goal: goal, activity: "作成した週の学習", started_at: Time.zone.local(2026, 10, 15, 9, 0, 0))
+
+          get goal_histories_path(goal, period: "2026-10-12")
+
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include("作成した週の学習")
+        end
+      end
+
+      context "完了済みの目標" do
+        it "指定した週の学習だけを表示する" do
+          goal = create(
+            :goal, :completed,
+            user: user,
+            created_at: Time.zone.local(2026, 9, 30, 12, 0, 0),
+            completed_at: Time.zone.local(2026, 10, 14, 21, 0, 0)
+          )
+          create_evaluated_record(goal: goal, activity: "完了した週の学習", started_at: Time.zone.local(2026, 10, 13, 9, 0, 0))
+          create_evaluated_record(goal: goal, activity: "指定した週の学習", started_at: Time.zone.local(2026, 10, 7, 9, 0, 0))
+
+          get goal_histories_path(goal, period: "2026-10-05")
+
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include("指定した週の学習")
+          expect(response.body).not_to include("完了した週の学習")
+        end
+      end
+    end
+
+    context "予期しない値を指定した場合" do
+      context "進行中の目標" do
+        let(:goal) { create(:goal, user: user, created_at: Time.zone.local(2026, 10, 14, 12, 0, 0)) }
+
+        it "作成した週より前は404を返す" do
+          get goal_histories_path(goal, period: "2026-10-05")
+
+          expect(response).to have_http_status(:not_found)
+        end
+
+        it "今週より後は404を返す" do
+          get goal_histories_path(goal, period: "2026-11-09")
+
+          expect(response).to have_http_status(:not_found)
+        end
+
+        it "日付として読めない値は404を返す" do
+          get goal_histories_path(goal, period: "abc")
+
+          expect(response).to have_http_status(:not_found)
+        end
+      end
+
+      context "完了済みの目標" do
+        it "完了した週より後は404を返す" do
+          goal = create(
+            :goal, :completed,
+            user: user,
+            created_at: Time.zone.local(2026, 9, 30, 12, 0, 0),
+            completed_at: Time.zone.local(2026, 10, 14, 21, 0, 0)
+          )
+
+          get goal_histories_path(goal, period: "2026-10-19")
+
+          expect(response).to have_http_status(:not_found)
+        end
       end
     end
 
