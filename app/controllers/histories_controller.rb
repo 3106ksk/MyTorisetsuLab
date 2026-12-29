@@ -11,7 +11,7 @@ class HistoriesController < ApplicationController
     @study_record = history_records.find(params[:id])
     @evaluation = @study_record.evaluation
   rescue ActiveRecord::RecordNotFound
-    redirect_to histories_path,
+    redirect_to goal_hub_path,
                 danger: t(".not_found"),
                 status: :see_other
   end
