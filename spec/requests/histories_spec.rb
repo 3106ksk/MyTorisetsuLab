@@ -93,13 +93,13 @@ RSpec.describe "Histories", type: :request do
     end
 
     context "他のユーザーの評価済み学習記録の場合" do
-      it "学習履歴一覧画面へ戻り、記録が見つからないことを通知する" do
+      it "目標のハブへ戻り、記録が見つからないことを通知する" do
         study_record = create_evaluated_record(user: other_user)
 
         get history_path(study_record)
 
         expect(response).to have_http_status(:see_other)
-        expect(response).to redirect_to(histories_path)
+        expect(response).to redirect_to(goal_hub_path)
 
         follow_redirect!
 
@@ -108,7 +108,7 @@ RSpec.describe "Histories", type: :request do
     end
 
     context "ログインユーザーが未評価学習記録をURLで直接指定した場合" do
-      it "学習履歴一覧画面へ戻る" do
+      it "目標のハブへ戻る" do
         study_record = StudyRecord.create!(
           user: user,
           goal: create(:goal, user: user),
@@ -121,7 +121,7 @@ RSpec.describe "Histories", type: :request do
         get history_path(study_record)
 
         expect(response).to have_http_status(:see_other)
-        expect(response).to redirect_to(histories_path)
+        expect(response).to redirect_to(goal_hub_path)
       end
     end
   end
