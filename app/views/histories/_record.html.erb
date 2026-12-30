@@ -1,0 +1,48 @@
+<%# locals: (record:) %>
+<% date = record.started_at.to_date %>
+<% insights_by_kind = record.insights.index_by { |insight| insight.kind } %>
+
+<li class="history-entry">
+  <time class="history-date" datetime="<%= record.started_at.iso8601 %>">
+    <b><%= l(date, format: :record) %></b><%= l(date, format: :weekday) %>
+  </time>
+  <div class="history-activity">
+    <h3>
+      <span class="history-activity-label">
+        <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6ZM12 6v14"/></svg>
+        <%= StudyRecord.human_attribute_name(:activity) %>
+      </span>
+      <%= record.activity %>
+    </h3>
+    <% if record.learning_skill %>
+      <p class="history-tip">
+        <span class="history-tip-label">
+          <%= render "shared/bulb_icon", css_class: "history-icon" %>
+          <%= t(".learning_skill") %>
+        </span>
+        <%= record.learning_skill.name %>
+      </p>
+    <% end %>
+  </div>
+
+  <% if insights_by_kind.any? %>
+    <dl class="history-notes">
+      <% %w[went_well to_improve].each do |kind| %>
+        <% next unless insights_by_kind[kind] %>
+        <div class="history-note history-note-<%= kind.dasherize %>">
+          <dt>
+            <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <% if kind == "went_well" %>
+                <path d="m10 3 2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3zM19 2v6m-3-3h6"/>
+              <% else %>
+                <path d="M4 19v-6a5 5 0 0 1 5-5h11M15 3l5 5-5 5"/>
+              <% end %>
+            </svg>
+            <%= t("insight_tags.#{kind}") %>
+          </dt>
+          <dd><%= insights_by_kind[kind].body %></dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
+</li>

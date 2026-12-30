@@ -4407,6 +4407,423 @@
     display: none;
   }
 
+  /* 1週間の学習記録（#426） */
+  .history-head,
+  .history-title,
+  .history-total,
+  .history-picker,
+  .history-range,
+  .history-section-head,
+  .history-date,
+  .history-activity-label,
+  .history-tip-label {
+    display: flex;
+    align-items: center;
+  }
+
+  .history-head {
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: var(--space-6);
+  }
+
+  .history-title {
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  .history-title h1 {
+    font-weight: 900;
+  }
+
+  .history-total {
+    gap: 4px;
+    font-size: 14px;
+    color: #5c6158;
+    margin-top: 5px;
+  }
+
+  .history-total b {
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--color-green-700);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .history-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .history-picker {
+    flex: none;
+    gap: 8px;
+  }
+
+  /* 期間は押せないので、枠を付けず文字だけにする */
+  .history-range {
+    justify-content: center;
+    min-width: 168px;
+    color: var(--color-ink-900);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .history-group + .history-group {
+    margin-top: var(--space-6);
+  }
+
+  .history-section-head {
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .history-section-head h2 {
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .history-section-head::after {
+    content: "";
+    flex: 1;
+    border-top: var(--border-box);
+  }
+
+  .history-count {
+    font-size: 14px;
+    color: var(--color-green-700);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .history-entries,
+  .history-empty {
+    background: #fff;
+    border: var(--border-card);
+    border-radius: 12px;
+  }
+
+  .history-entries {
+    padding-inline: var(--space-5);
+  }
+
+  .history-entry {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1.55fr);
+    align-items: start;
+    gap: var(--space-5);
+    padding-block: 18px;
+  }
+
+  .history-entry + .history-entry {
+    border-top: var(--border-hair);
+  }
+
+  .history-date {
+    font-size: 13px;
+    color: var(--color-ink-600);
+    white-space: nowrap;
+    gap: 2px;
+  }
+
+  .history-date b {
+    font-size: 16px;
+    color: var(--color-ink-900);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .history-activity:last-child {
+    grid-column: 2 / -1;
+  }
+
+  .history-activity {
+    min-width: 0;
+  }
+
+  .history-activity h3 {
+    text-wrap: balance;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .history-activity-label,
+  .history-tip-label {
+    gap: 5px;
+    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 20px;
+  }
+
+  .history-activity-label {
+    color: var(--color-green-700);
+  }
+
+  .history-activity-label .history-icon,
+  .history-tip-label .history-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .history-tip {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .history-tip-label {
+    color: #875d1f;
+  }
+
+  .history-tip-label .history-icon {
+    fill: #f5cf76;
+  }
+
+  .history-notes {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .history-note {
+    --fold: 16px;
+    --fold-color: #c4ddc6;
+    --label-color: var(--color-green-700);
+    background: #eef6ed;
+    position: relative;
+    padding: 10px 18px 12px;
+    border-radius: 6px 6px 0 6px;
+    clip-path: polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%);
+  }
+
+  .history-note-to-improve {
+    background: #fcf5e5;
+    --fold-color: #e9d4a5;
+    --label-color: var(--color-kincha-600);
+  }
+
+  .history-note::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: var(--fold);
+    height: var(--fold);
+    background: var(--fold-color);
+    border-top-left-radius: 3px;
+  }
+
+  .history-note dt .history-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .history-note dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--label-color);
+  }
+
+  .history-note dd {
+    margin-top: 3px;
+    line-height: 1.75;
+    font-size: 15px;
+    white-space: pre-wrap;
+    line-break: strict;
+  }
+
+  .history-empty {
+    padding: var(--space-7) 12px;
+    text-align: center;
+    color: var(--color-ink-600);
+  }
+
+  .history-empty .history-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 12px;
+    color: var(--color-green-600);
+  }
+
+  @media (min-width: 768px) {
+    .history-date b {
+      line-height: 1.6;
+    }
+
+    /* 付箋の見出しと日付・学習内容の1行目の中心を合わせる。 */
+    .history-entry:has(.history-notes) > .history-date {
+      padding-top: 6px;
+    }
+
+    .history-entry:has(.history-notes) > .history-activity {
+      padding-top: 9px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 959px) {
+    .history-title {
+      gap: 12px;
+    }
+
+    .history-entries {
+      padding-inline: 16px;
+    }
+
+    .history-entry {
+      grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .history-head {
+      flex-direction: column;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .history-head:has(+ .history-empty) {
+      margin-bottom: var(--space-5);
+    }
+
+    .history-title {
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .history-total {
+      margin-top: 0;
+    }
+
+    .history-range {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-group + .history-group {
+      margin-top: 0;
+    }
+
+    .history-group:not(:last-child) {
+      padding-bottom: 14px;
+    }
+
+    .history-section-head {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 1;
+      background: var(--color-paper);
+      margin: 0 -16px;
+      padding: 10px 16px;
+      gap: 8px;
+    }
+
+    .history-section-head h2 {
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .history-count {
+      font-size: 13px;
+    }
+
+    .history-entries {
+      padding-inline: 15px;
+    }
+
+    .history-entry {
+      grid-template-columns: auto 1fr;
+      gap: 10px 12px;
+      padding-block: 16px;
+    }
+
+    .history-date {
+      font-size: 12px;
+      line-height: 24px;
+      gap: 0;
+    }
+
+    .history-date b {
+      font-size: 14px;
+    }
+
+    .history-activity h3 {
+      font-size: 16px;
+    }
+
+    .history-tip {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .history-notes {
+      grid-column: 1 / -1;
+    }
+
+    .history-note {
+      padding: 10px 14px 12px;
+    }
+
+    .history-note dd {
+      font-size: 14px;
+    }
+
+    .history-empty {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .history-entry {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+
+    .history-date {
+      grid-area: 1 / 2;
+      line-height: 20px;
+    }
+
+    .history-activity,
+    .history-activity:last-child {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+
+    .history-activity-label {
+      margin-right: 88px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .history-entries {
+      padding-inline: 12px;
+    }
+
+    .history-section-head {
+      gap: 6px;
+    }
+
+    .history-section-head h2 {
+      font-size: 15px;
+    }
+
+    .history-title h1 {
+      font-size: 20px;
+    }
+  }
+
   /*
    * 週の一覧（#340。完成形はキャンバス page-62 の「2 週の一覧」）。
    * 今週の枠・これまでの週の行。
