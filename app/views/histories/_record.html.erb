@@ -12,7 +12,7 @@
         <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6ZM12 6v14"/></svg>
         <%= StudyRecord.human_attribute_name(:activity) %>
       </span>
-      <%= record.activity %>
+      <%= link_to record.activity, history_path(record), class: "history-activity-link" %>
     </h3>
     <% if record.learning_skill %>
       <p class="history-tip">
