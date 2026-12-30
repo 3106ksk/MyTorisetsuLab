@@ -1,44 +1,87 @@
 <% content_for :title, t(".title") %>
+<% groups = @study_record_summary[:groups] %>
+<% week_start = @period.begin.to_date %>
 
-<div class="page">
-  <div class="form-shell">
-    <h1><%= t(".title") %></h1>
-    <p><%= l(@period.begin.to_date, format: :record_weekday) %>〜<%= l(@period.end.to_date, format: :record_weekday) %></p>
-
-    <nav class="button-row" aria-label="<%= t(".week_switch") %>">
-      <%= week_switch_button(t(".previous_week"), @period.begin.to_date - 7) %>
-      <%= week_switch_button(t(".next_week"), @period.begin.to_date + 7) %>
-    </nav>
-
-    <% if @study_record_summary[:groups].any? %>
-      <p><%= t(".total", count: @study_record_summary[:total_count]) %></p>
-
-      <% @study_record_summary[:groups].each do |group| %>
-        <section class="section">
-          <h2 class="section-title"><%= group[:focus_option].label %> <%= t(".count", count: group[:count]) %></h2>
-
-          <ul class="ledger">
-            <% group[:records].each do |record| %>
-              <% insights_by_kind = record.insights.index_by(&:kind) %>
-              <li class="ledger-row">
-                <div class="ledger-body">
-                  <time datetime="<%= record.started_at.iso8601 %>"><%= l(record.started_at.to_date, format: :record_weekday) %></time>
-                  <strong><%= record.activity %></strong>
-                  <% if record.learning_skill %>
-                    <p class="small"><%= t(".learning_skill") %>：<%= record.learning_skill.name %></p>
-                  <% end %>
-                  <% %w[went_well to_improve].each do |kind| %>
-                    <% next unless insights_by_kind[kind] %>
-                    <p class="small"><%= t("insight_tags.#{kind}") %>：<%= insights_by_kind[kind].body %></p>
-                  <% end %>
-                </div>
-              </li>
-            <% end %>
-          </ul>
-        </section>
+<div class="page-wide">
+  <div class="history-head">
+    <div class="history-title">
+      <h1><%= t(".title") %></h1>
+      <% if groups.any? %>
+        <span class="history-total"><%= t(".total_html", count: @study_record_summary[:total_count]) %></span>
       <% end %>
-    <% else %>
-      <p class="empty-state"><%= t(".empty") %></p>
-    <% end %>
+    </div>
+
+    <nav class="history-picker" aria-label="<%= t(".week_switch") %>">
+      <%= week_switch_button(t(".previous_week"), week_start - 7) %>
+      <p class="history-range"><%= l(week_start, format: :week_start) %>〜<%= l(@period.end.to_date, format: :record) %></p>
+      <%= week_switch_button(t(".next_week"), week_start + 7) %>
+    </nav>
   </div>
+
+  <% groups.each do |group| %>
+    <section class="history-group">
+      <div class="history-section-head">
+        <h2><%= group[:focus_option].label %></h2>
+        <span class="history-count"><%= t(".count", count: group[:count]) %></span>
+      </div>
+      <ul class="history-entries">
+        <% group[:records].each do |record| %>
+          <% date = record.started_at.to_date %>
+          <% insights_by_kind = record.insights.index_by(&:kind) %>
+
+          <li class="history-entry">
+            <time class="history-date" datetime="<%= record.started_at.iso8601 %>">
+              <b><%= l(date, format: :record) %></b><%= l(date, format: :weekday) %>
+            </time>
+            <div class="history-activity">
+              <h3>
+                <span class="history-activity-label">
+                  <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6ZM12 6v14"/></svg>
+                  <%= StudyRecord.human_attribute_name(:activity) %>
+                </span>
+                <%= record.activity %>
+              </h3>
+              <% if record.learning_skill %>
+                <p class="history-tip">
+                  <span class="history-tip-label">
+                    <%= render "shared/bulb_icon", css_class: "history-icon" %>
+                    <%= t(".learning_skill") %>
+                  </span>
+                  <%= record.learning_skill.name %>
+                </p>
+              <% end %>
+            </div>
+
+            <% if insights_by_kind.any? %>
+              <dl class="history-notes">
+                <% %w[went_well to_improve].each do |kind| %>
+                  <% next unless insights_by_kind[kind] %>
+                  <div class="history-note history-note-<%= kind.dasherize %>">
+                    <dt>
+                      <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <% if kind == "went_well" %>
+                          <path d="m10 3 2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3zM19 2v6m-3-3h6"/>
+                        <% else %>
+                          <path d="M4 19v-6a5 5 0 0 1 5-5h11M15 3l5 5-5 5"/>
+                        <% end %>
+                      </svg>
+                      <%= t("insight_tags.#{kind}") %>
+                    </dt>
+                    <dd><%= insights_by_kind[kind].body %></dd>
+                  </div>
+                <% end %>
+              </dl>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <% if groups.empty? %>
+    <p class="history-empty">
+      <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      <%= t(".empty") %>
+    </p>
+  <% end %>
 </div>

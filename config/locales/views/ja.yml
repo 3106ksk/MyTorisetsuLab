@@ -2,6 +2,8 @@ ja:
   date:
     formats:
       record: "%-m/%-d"
+      week_start: "%Y年 %-m/%-d"
+      weekday: "（%a）"
       record_weekday: "%-m/%-d（%a）"
       completed: "%Y年%-m月%-d日"
   time:
@@ -518,7 +520,7 @@ ja:
   histories:
     index:
       title: 1週間の学習記録
-      total: 学習 %{count}回
+      total_html: "学習 <b>%{count}</b>回"
       count: "%{count}回"
       learning_skill: 使った Tips
       empty: この週の学習記録はありません
