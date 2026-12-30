@@ -147,6 +147,24 @@ RSpec.describe "Histories", type: :request do
       end
     end
 
+    context "同じ日に、同じ学習内容の記録が2件ある場合" do
+      it "それぞれの記録に、その回の詳細へのリンクを表示する" do
+        goal = create(:goal, user: user)
+        morning = create_evaluated_record(goal: goal, activity: "英単語の復習", started_at: Time.zone.local(2026, 11, 3, 9, 0, 0))
+        evening = create_evaluated_record(goal: goal, activity: "英単語の復習", started_at: Time.zone.local(2026, 11, 3, 20, 0, 0))
+
+        get goal_histories_path(goal)
+
+        hrefs_by_time = response.parsed_body.css(".history-entry").to_h do |entry|
+          [ entry.at_css("time")["datetime"], entry.css("a").map { |link| link["href"] } ]
+        end
+        expect(hrefs_by_time).to eq(
+          morning.started_at.iso8601 => [ history_path(morning) ],
+          evening.started_at.iso8601 => [ history_path(evening) ]
+        )
+      end
+    end
+
     context "他人の目標の場合" do
       it "404を返し、学習を表示しない" do
         goal = create(:goal, user: other_user)
