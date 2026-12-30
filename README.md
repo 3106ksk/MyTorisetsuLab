@@ -1,6 +1,6 @@
 # マイ取説ラボ
 
-![マイ取説ラボ](public/ogp.png)
+https://github.com/user-attachments/assets/182a6a53-f871-425e-bb3a-202d82ac9f98
 
 **集中できた日の工夫を、来週も使える Tips に。**
 
