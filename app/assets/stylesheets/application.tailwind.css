@@ -1004,7 +1004,18 @@
     background: var(--color-lp-warm);
   }
 
-  /* #407 ヒーロー：左に札と見出し、右にアイコンと 01〜03 のカード（後ろに深緑のカードを傾けて重ねる） */
+  /* #440 言葉の途中で折れないように、ひとまとまりにする言葉（static_pages_helper の lp_phrases） */
+  .lp-phrase {
+    display: inline-block;
+  }
+
+  .lp-panel-title,
+  .lp-steps-title,
+  .lp-week {
+    font-family: "Noto Sans JP", var(--font-sans);
+  }
+
+  /* #440 ヒーロー：左に札・見出し・説明、右に「記録する→見返す→翌週に使う」の3つのイラスト */
   .lp-hero {
     padding: var(--space-8) var(--page-pad-pc);
   }
@@ -1022,8 +1033,13 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
+    gap: 18px;
     container-type: inline-size;
+  }
+
+  .lp-hero-copy strong {
+    color: var(--color-lp-green);
+    font-weight: inherit;
   }
 
   .lp-hero-tag {
@@ -1041,7 +1057,7 @@
   /* 見出しは「、」のあとの <br> で2行。2行目（約15字）が列の幅に収まるよう、列の幅から文字の大きさを決める */
   .lp-headline {
     font-family: "Noto Sans JP", var(--font-sans);
-    font-size: clamp(22px, 6.6cqi, 42px);
+    font-size: clamp(22px, 7cqi, 42px);
     font-weight: 700;
     line-height: 1.45;
     letter-spacing: -0.015em;
@@ -1049,105 +1065,125 @@
     word-break: auto-phrase;
   }
 
+  .lp-hero-lead {
+    color: var(--color-ink-600);
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .lp-hero-lead span {
+    display: block;
+  }
+
   .lp-hero-visual {
-    position: relative;
-    padding: 30px 36px 30px 14px;
+    padding: 18px 0;
   }
 
-  .lp-hero-visual::before {
-    position: absolute;
-    inset: 30px 16px 30px 34px;
-    border-radius: 14px;
-    background: var(--color-lp-green);
-    content: "";
-    transform: rotate(-5deg);
-  }
-
-  .lp-hero-card {
-    position: relative;
-    display: flex;
+  .lp-journey {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     align-items: center;
-    gap: 28px;
+    gap: 16px;
     border: 1px solid #d3cec6;
     border-radius: 14px;
     background: #fff;
-    padding: 30px 32px;
+    padding: 34px 16px 28px;
   }
 
-  .lp-hero-icon {
-    width: 180px;
-    height: 180px;
-    flex: none;
+  .lp-journey li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+    word-break: auto-phrase;
   }
 
-  .lp-hero-card-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .lp-hero-name {
+  .lp-journey li span {
+    margin-block: 12px 2px;
     color: var(--color-lp-green);
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: 0.03em;
-    line-height: 1.4;
+    font-size: 14px;
   }
 
-  .lp-hero-category {
-    margin: 4px 0 16px;
-    color: var(--color-ink-600);
-    font-size: 13px;
-    font-weight: 700;
+  .lp-journey svg {
+    fill: none;
+    stroke: var(--color-lp-green);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 5;
   }
 
-  .lp-hero-steps {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .lp-journey svg,
+  .lp-journey img {
+    width: 110px;
+    height: 110px;
   }
 
-  .lp-hero-steps li {
-    display: flex;
-    min-height: 48px;
-    align-items: center;
-    gap: 14px;
-    border-top: 1px solid var(--color-lp-rule);
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .lp-hero-steps::after {
-    display: block;
-    height: 18px;
-    border-top: 1px solid var(--color-lp-rule);
+  /* 次へ進む矢印（PC は右向き） */
+  .lp-journey li:not(:last-child)::after {
+    position: absolute;
+    top: 48px;
+    right: -13px;
+    width: 12px;
+    height: 12px;
+    border: solid var(--color-lp-green);
+    border-width: 2px 2px 0 0;
     content: "";
+    transform: rotate(45deg);
   }
 
-  .lp-hero-step-num {
-    color: var(--color-ink-600);
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-
-  @media (max-width: 1199px) {
-    .lp-hero-inner {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .lp-hero {
+      padding-inline: 28px;
     }
 
-    .lp-hero-visual {
-      width: 100%;
-      max-width: 580px;
+    .lp-hero-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 20px;
+    }
+
+    .lp-journey {
+      --icon-size: min(10vw, 110px);
+      gap: 12px;
+      padding: 24px 12px;
+    }
+
+    .lp-journey li {
+      font-size: 14px;
+    }
+
+    .lp-journey li span {
+      white-space: nowrap;
+    }
+
+    .lp-journey svg,
+    .lp-journey img {
+      width: var(--icon-size);
+      height: var(--icon-size);
+    }
+
+    .lp-journey li:not(:last-child)::after {
+      top: calc((var(--icon-size) - 9px) / 2);
+      right: -9px;
+      width: 9px;
+      height: 9px;
     }
   }
 
   @media (max-width: 767px) {
     .lp-hero {
-      padding: 40px var(--space-4) 48px;
+      padding: 32px 20px 36px;
+    }
+
+    .lp-hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
     }
 
     .lp-hero-copy {
-      gap: var(--space-4);
+      gap: 14px;
     }
 
     .lp-hero-tag {
@@ -1157,52 +1193,69 @@
     }
 
     .lp-headline {
+      font-size: clamp(22px, 8.3cqi, 36px);
       line-height: 1.5;
       letter-spacing: -0.01em;
     }
 
+    .lp-hero-lead {
+      font-size: 16px;
+    }
+
     .lp-hero-visual {
-      padding: 14px 12px 14px 2px;
+      padding: 0;
     }
 
-    .lp-hero-visual::before {
-      inset: 14px 0 14px 14px;
-      border-radius: 12px;
-      transform: rotate(-4deg);
+    /* スマホは縦に並べ、左にイラスト、右に言葉 */
+    .lp-journey {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 4px 18px;
     }
 
-    .lp-hero-card {
-      gap: 14px;
-      border-radius: 12px;
-      padding: 20px 18px;
+    .lp-journey li {
+      grid-template-columns: 68px 1fr;
+      justify-items: start;
+      align-items: center;
+      column-gap: 16px;
+      padding-block: 10px;
+      font-size: 16px;
+      text-align: left;
     }
 
-    .lp-hero-icon {
-      width: 104px;
-      height: 104px;
+    .lp-journey li + li {
+      border-top: 1px solid var(--color-lp-rule);
     }
 
-    .lp-hero-name {
-      font-size: 19px;
+    .lp-journey svg,
+    .lp-journey img {
+      grid-row: 1 / 3;
+      width: 68px;
+      height: 68px;
     }
 
-    .lp-hero-category {
-      margin: 2px 0 10px;
-      font-size: 11px;
+    .lp-journey li span {
+      align-self: end;
+      margin: 0;
+      font-size: 13px;
     }
 
-    .lp-hero-steps li {
-      min-height: 38px;
-      gap: 12px;
-      font-size: 14px;
+    .lp-journey li:not(:last-child)::after {
+      z-index: 1;
+      top: auto;
+      right: auto;
+      bottom: -3px;
+      left: 30px;
+      width: 9px;
+      height: 9px;
+      background: #fff;
+      transform: rotate(135deg);
     }
+  }
 
-    .lp-hero-steps::after {
-      height: 12px;
-    }
-
-    .lp-hero-step-num {
-      font-size: 11px;
+  @media (max-width: 374px) {
+    .lp-hero-tag {
+      padding-inline: 8px;
     }
   }
 
@@ -1231,10 +1284,10 @@
     color: var(--color-ink-600);
     font-size: 12px;
     line-height: 1.8;
+    word-break: auto-phrase;
   }
 
-  .lp-consent a,
-  .lp-feature-body a {
+  .lp-consent a {
     color: var(--color-ink-900);
     text-decoration: underline;
   }
@@ -1257,6 +1310,12 @@
     text-align: center;
     text-wrap: balance;
     word-break: auto-phrase;
+  }
+
+  @media (max-width: 767px) {
+    .lp-section-title {
+      font-size: clamp(21px, 6vw, 26px);
+    }
   }
 
   /* #407 札はヒーローの札と同じ、深緑の枠線（塗らない） */
@@ -1307,9 +1366,10 @@
 
   .lp-convert-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: 4px 12px;
     border-bottom: 1px solid var(--color-lp-rule);
     padding-bottom: var(--space-3);
   }
@@ -1332,12 +1392,23 @@
     font-weight: 700;
   }
 
+  .lp-convert-answer {
+    margin-top: 12px;
+    color: var(--color-lp-green);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
   .lp-convert-insights {
     margin: 0;
   }
 
   .lp-convert-insights > div {
     padding: 14px 0 12px;
+  }
+
+  .lp-convert-insights > div:first-child {
+    padding-top: 8px;
   }
 
   .lp-convert-insights > div + div {
@@ -1356,6 +1427,7 @@
     margin: 0;
     font-size: 15px;
     line-height: 1.6;
+    text-wrap: balance;
     word-break: auto-phrase;
   }
 
@@ -1379,22 +1451,30 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    margin-bottom: var(--space-3);
-    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--color-lp-green);
+    font-size: 14px;
     font-weight: 800;
   }
 
   .lp-convert-bulb {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     flex: none;
-    color: var(--color-lp-green);
   }
 
   .lp-convert-tip-name {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.6;
+    word-break: auto-phrase;
+  }
+
+  .lp-convert-tip-note {
+    margin-top: 10px;
+    color: var(--color-ink-600);
+    font-size: 14px;
+    line-height: 1.7;
     word-break: auto-phrase;
   }
 
@@ -1402,10 +1482,20 @@
     .lp-convert {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2);
+      margin-top: 22px;
+    }
+
+    .lp-convert-insight,
+    .lp-convert-tip {
+      padding: 18px;
     }
 
     .lp-convert-arrow {
       transform: rotate(90deg);
+    }
+
+    .lp-convert-tip-name {
+      font-size: 18px;
     }
   }
 
@@ -1515,10 +1605,11 @@
 
   /* #407 使い方：「はじめに」のカードと、くり返す STEP 01〜03（間に矢印、STEP 03 から STEP 01 へ戻る線） */
   .lp-section-lead {
+    max-width: 42em;
     margin: var(--space-2) auto 0;
     color: var(--color-ink-600);
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.8;
     text-align: center;
     word-break: auto-phrase;
   }
@@ -1532,8 +1623,12 @@
   }
 
   .lp-steps-intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
     margin-top: var(--space-6);
-    padding-inline: 28px;
+    padding: 20px 28px;
   }
 
   .lp-steps-head {
@@ -1549,10 +1644,14 @@
     word-break: auto-phrase;
   }
 
+  .lp-steps-intro .lp-steps-title {
+    margin: 0;
+  }
+
   .lp-step-label {
     display: block;
     color: var(--color-lp-green);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.18em;
   }
@@ -1576,7 +1675,7 @@
   .lp-steps-points li {
     display: flex;
     gap: 10px;
-    padding: 9px 0;
+    padding: 12px 0;
     font-size: 15px;
     line-height: 1.65;
     word-break: auto-phrase;
@@ -1596,16 +1695,20 @@
     content: "";
   }
 
-  /* 「はじめに」のリストは、見出しと同じく各行を中央に揃える */
-  .lp-steps-intro .lp-steps-points li {
-    justify-content: center;
-    text-align: center;
+  .lp-steps-points li span {
+    min-width: 0;
+    text-wrap: balance;
   }
 
   .lp-steps-note {
     display: block;
     color: var(--color-ink-600);
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .lp-steps-points .lp-steps-note {
+    margin-top: 4px;
   }
 
   .lp-steps {
@@ -1673,12 +1776,51 @@
     white-space: nowrap;
   }
 
+  @media (max-width: 920px) {
+    .lp-steps-points li {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 920px) {
+    .lp-step {
+      padding-inline: 14px;
+    }
+  }
+
   @media (max-width: 767px) {
+    .lp-section-lead {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
     .lp-steps-intro {
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 22px;
       padding-inline: 20px;
     }
 
+    .lp-step {
+      padding: 18px 18px 8px;
+    }
+
+    /* STEP と番号を左に、見出しを右に置く */
+    .lp-step .lp-steps-head {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      align-items: center;
+      column-gap: 12px;
+      padding-bottom: 14px;
+    }
+
+    .lp-step .lp-steps-title {
+      grid-area: 1 / 2 / 3;
+      margin: 0;
+    }
+
     .lp-steps {
+      margin-top: 22px;
       padding-left: 30px;
     }
 
@@ -1729,123 +1871,103 @@
     }
   }
 
-  .lp-feature-body {
-    max-width: 640px;
-    margin: var(--space-4) auto 0;
-    color: var(--color-ink-600);
-    line-height: 1.8;
-    text-align: center;
-    word-break: auto-phrase;
+  @media (max-width: 374px) {
+    .lp-step .lp-steps-title {
+      font-size: 15px;
+    }
   }
 
-  /* #407 傾向：1枚が1週分の結果。横長のカードを縦に3枚（左に電球・良くしたい点・一言、右に前週と今週の棒） */
-  .lp-trend-list {
+  /* #440 1週間の学習記録の説明：広い画面は左に説明、右に画面例。点線で説明と画面例をつなぐ */
+  .lp-reading-points {
     display: grid;
-    gap: var(--space-4);
-    margin: var(--space-6) 0 0;
-    padding: 0;
-    list-style: none;
+    gap: 20px;
+    max-width: 26rem;
+    margin: 24px auto 0;
+    font-size: 16px;
+    line-height: 1.75;
   }
 
-  .lp-trend-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 40px;
-    align-items: center;
-    border: 1px solid #d3cec6;
-    border-radius: 14px;
-    background: #fff;
-    padding: 22px 32px;
-  }
-
-  .lp-trend-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    border-bottom: 2px solid var(--color-lp-green);
-    padding-bottom: 10px;
-    color: var(--color-lp-green);
-    font-size: 15px;
-    font-weight: 800;
-  }
-
-  .lp-trend-bulb {
-    width: 20px;
-    height: 20px;
-    flex: none;
-  }
-
-  .lp-trend-phrase {
-    margin-top: var(--space-3);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.5;
-    text-wrap: balance;
-    word-break: auto-phrase;
-  }
-
-  .lp-trend-bars {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    border-left: 1px solid var(--color-lp-rule);
-    padding-left: var(--space-6);
-  }
-
-  .lp-trend-bar {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 10px;
-    align-items: center;
-    color: var(--color-ink-600);
-    font-size: 12px;
-  }
-
-  .lp-trend-bar dt {
-    margin: 0;
-  }
-
-  .lp-trend-bar dd {
+  .lp-reading-points li {
     position: relative;
-    height: 10px;
-    margin: 0;
-    border-radius: 999px;
-    background: var(--color-lp-rule);
+    padding-left: 20px;
   }
 
-  .lp-trend-bar dd span {
+  .lp-reading-points li::before {
     position: absolute;
-    inset: 0 auto 0 0;
-    border-radius: 999px;
+    top: 0.65em;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
     background: var(--color-lp-green);
-    opacity: 0.28;
+    content: "";
   }
 
-  .lp-trend-bar-current {
-    color: var(--color-ink-900);
-    font-weight: 700;
+  .lp-reading-points small {
+    display: block;
+    margin-top: 4px;
+    color: var(--color-ink-600);
+    font-size: 14px;
   }
 
-  .lp-trend-bar-current dd span {
-    opacity: 1;
+  .lp-reading-guide {
+    display: none;
   }
 
-  @media (max-width: 767px) {
-    .lp-trend-card {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      padding: 20px;
+  @media (min-width: 960px) {
+    .lp-reading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 440px;
+      align-items: center;
+      gap: 64px;
     }
 
-    .lp-trend-phrase {
-      font-size: 17px;
+    .lp-reading .lp-section-title {
+      text-align: left;
     }
 
-    .lp-trend-bars {
-      border-top: 1px solid var(--color-lp-rule);
-      border-left: 0;
-      padding-top: 14px;
-      padding-left: 0;
+    /* 点線が画面例の見出しと、Tips・気づきの高さに合う位置まで上げる */
+    .lp-reading-points {
+      gap: 44px;
+      margin: 40px auto 100px;
+      font-size: 18px;
+    }
+
+    .lp-reading-guide {
+      display: block;
+      position: absolute;
+      top: calc(0.88em - 100px);
+      right: -64px;
+      width: 180px;
+      height: 104px;
+      color: var(--color-green-600);
+    }
+
+    .lp-reading-guide-set {
+      top: calc(0.88em - 122px);
+      height: 224px;
+    }
+  }
+
+  @media (max-width: 767px), (min-width: 960px) {
+    .lp-reading .lp-section-title .lp-phrase {
+      display: block;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .lp-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lp-panel-body {
+      display: grid;
+      flex: 1;
+    }
+
+    .lp-panel-learner .lp-item {
+      align-content: center;
     }
   }
 
@@ -4708,6 +4830,187 @@
 
     .history-title h1 {
       font-size: 20px;
+    }
+  }
+
+  /* #440 LP の画面例。本物の画面に影響しないよう .lp-week の中だけ調整する（.history-* より後ろに置いて勝たせる） */
+  .lp-week {
+    --color-paper: #f4faf3;
+    border: 1px solid var(--color-lp-rule);
+    border-radius: 14px;
+    background: var(--color-paper);
+    padding: 22px;
+  }
+
+  .lp-week .history-title h3 {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+
+  .lp-week .history-section-head h4 {
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .lp-week .history-activity h5 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .lp-week .btn {
+    pointer-events: none;
+  }
+
+  .lp-week .history-activity-link {
+    color: inherit;
+  }
+
+  .lp-week .history-note dd {
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .lp-example-label {
+    display: block;
+    margin: 0 0 10px;
+    color: var(--color-ink-600);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 2列のときは幅が狭いので、日付を学習内容の右に置き、気づきを下に並べる */
+  @media (min-width: 960px) {
+    .lp-week .history-head {
+      flex-direction: column;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .lp-week .history-title {
+      justify-content: space-between;
+    }
+
+    .lp-week .history-range {
+      flex: 1;
+    }
+
+    .lp-week .history-entries {
+      padding-inline: 16px;
+    }
+
+    .lp-week .history-entry {
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding-block: 16px;
+    }
+
+    /* 気づきのある記録の上余白（.history-entry:has(…) > …）より強くする */
+    .lp-week .history-entry > .history-date {
+      grid-area: 1 / 2;
+      padding-top: 0;
+      line-height: 20px;
+    }
+
+    .lp-week .history-date b {
+      font-size: 14px;
+    }
+
+    .lp-week .history-entry > .history-activity {
+      grid-area: 1 / 1 / 2 / -1;
+      padding-top: 0;
+    }
+
+    .lp-week .history-activity-label {
+      margin-right: 88px;
+    }
+
+    .lp-week .history-notes {
+      grid-column: 1 / -1;
+    }
+
+    .lp-week .history-note dd {
+      font-size: 14px;
+    }
+
+    .lp-week .history-group + .history-group {
+      margin-top: 20px;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .lp-week {
+      margin-top: 24px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 959px) {
+    .lp-week {
+      padding: 28px;
+    }
+
+    .lp-week .history-head {
+      flex-wrap: wrap;
+    }
+
+    .lp-week .history-date {
+      width: max-content;
+    }
+
+    .lp-week .history-title h3 {
+      font-size: 26px;
+    }
+
+    .lp-week .history-section-head h4 {
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .lp-week .history-activity h5 {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .lp-week {
+      margin-inline: -20px;
+      border-inline: 0;
+      border-radius: 0;
+      padding: 18px 16px 22px;
+    }
+
+    .lp-week .history-section-head {
+      position: static;
+    }
+  }
+
+  @media (max-width: 389px) {
+    .lp-week .history-picker .btn {
+      padding-inline: 10px;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .lp-week .history-title h3 {
+      font-size: 20px;
+    }
+
+    .lp-week .history-section-head h4 {
+      font-size: 15px;
+    }
+
+    .lp-week .history-picker {
+      gap: 4px;
+    }
+
+    .lp-week .history-picker .btn {
+      padding-inline: 6px;
+      font-size: 14px;
+    }
+
+    .lp-week .history-range {
+      font-size: 14px;
     }
   }
 
