@@ -21,7 +21,7 @@ Rails.application.routes.draw do
     resource :evaluation, only: [ :new, :create, :show ]
   end
 
-  resources :histories, only: [ :index, :show ]
+  resources :histories, only: [ :show ]
 
   resource :goal_hub, only: :show
 
@@ -31,9 +31,7 @@ Rails.application.routes.draw do
     end
 
     resources :goal_skill_settings, only: [ :index, :create, :destroy ], as: :skill_settings, path: "skill_settings"
-    resources :weekly_reflections, only: [ :index, :new, :create, :show ] do
-      resource :review, only: [ :show, :update ]
-    end
+    resources :histories, only: [ :index ]
   end
 
   resources :learning_skills, only: [ :index, :create ]

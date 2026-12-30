@@ -2,7 +2,8 @@ ja:
   date:
     formats:
       record: "%-m/%-d"
-      record_weekday: "%-m/%-d（%a）"
+      week_start: "%Y年 %-m/%-d"
+      weekday: "（%a）"
       completed: "%Y年%-m月%-d日"
   time:
     formats:
@@ -54,12 +55,19 @@ ja:
     home:
       brand: マイ取説ラボ
       category: 学習の振り返りアプリ
-      headline: 日々の小さな気づきが、あなた専用の学習 Tips になる。
-      hero_card:
-        items:
-          - 気づきを書く
-          - Tips を作る
-          - 週末に振り返る
+      # 文の中の | は、画面で行を折ってよい所（static_pages_helper の lp_phrases）。表示はされない
+      headline: 集中できた日の工夫を、来週も使える Tips に。
+      lead: 日々の小さな気づきが、|あなた専用の学習 Tips になる。
+      journey:
+        record:
+          timing: 学習後に
+          action: 記録する
+        review:
+          timing: 週末に
+          action: 見返す
+        use:
+          timing: 工夫を Tips にして
+          action: 翌週に使う
       cta_primary: 無料で始める
       cta_note: まずは無料でアカウントを作成します。
       consent_html: 登録すると、%{terms}と%{privacy}に同意したものとみなされます。
@@ -73,109 +81,105 @@ ja:
                 - 成果が出るまでには、時間がかかる。
             - title: 成果だけで測ると、日々の工夫が見えない
               points:
-                - 試したやり方や向き合ってきた積み重ねは、成果の数字には現れない。
-            - title: 試したやり方が合っていたか、分からないまま終わる
+                - 試したやり方や|向き合ってきた積み重ねは、|成果の数字には現れない。
+            - title: 集中できた日に何を工夫したか思い出せない
               points:
-                - 振り返る場がないと、次に何を続けて何を変えるかを決められない。
+                - 学習時間だけを記録しても、|週末には、その日どうやって|集中できたのかを忘れてしまう。
         service:
           label: 学習を記録していて
           items:
             - title: 学ぶ内容ごとに、記録がアプリやノートに分かれる
               points:
-                - 英単語は学習アプリ、計画はエクセル、振り返りはノート。
-                - あとで探して見返すのが手間になり、全体の取り組みも見えない。
+                - 英単語は学習アプリ、|計画はエクセル、|振り返りはノート。
+                - あとで探して見返すのが手間になり、|全体の取り組みも見えない。
             - title: 学習と記録で、使うアプリが分かれる
               points:
-                - 学習を終えたあと、別のアプリを開いて結果を書き写す。
-                - その手間が面倒で、振り返りまで続かない。
+                - 学習を終えたあと、|別のアプリを開いて|結果を書き写す。
+                - その手間が面倒で、|振り返りまで続かない。
             - title: 続けられない日に、罪悪感が出る
               points:
-                - 継続日数を指標にするアプリは、忙しい人ほど負担になる。
+                - 継続日数を指標にするアプリは、|忙しい人ほど負担になる。
+      # 「気づきを Tips へ」と「1週間の学習記録」の画面例で使う、同じ例
+      example:
+        date: "2026-12-21"
+        activity: 英単語の復習
+        focus: いつも以上に集中できた
+        went_well: 学習の前に軽く運動すると、スイッチが入って続けられた
+        to_improve: 次は間違えた単語に印を付けておきたい
       conversion:
         title: 学習後の気づきを自分の Tips へ
-        insight_label: 学習後の気づき
-        insight_meta_date: "12/2 21:30"
-        insight_meta_activity: 単語帳
-        went_well: 25分だと気が重いけど、15分タイマーなら机に向かえた
-        to_improve: スマホは別室に置いてから始める
-        tip_label: Tips
-        tip: 平日の夜は15分タイマーで、スマホを別室に置いて始める
+        lead: 週末に見つけた工夫に、|自分で名前を付けて登録します。
+        insight_label: 学習後の気づきの例
+        tip_label: 「よかったこと」から作った Tips の例
+        tip: 学習の前に軽く運動する
+        tip_note: 「次への改善点」からも Tips を作れます。
       steps:
         title: 使い方は、3ステップ。
-        lead: 学習を始めてから記録するまで、1つのアプリで続けて行える。
         step_label: STEP
         loop: 次の週も、くり返す
         intro:
           label: はじめに
           title: 目標を1つ決める
-          points:
-            - text: 取り組む目標を1つ決める
-              note: 例：TOEIC 800点を目指す
-            - text: 目標ごとに、学習の記録・使う Tips・週の振り返りを記録。
-            - text: 目標を完了したら、次の目標を設定できる
+          note: 例　TOEIC 800点を目指す
         items:
-          - title: 学習して、気づきを残す
+          - title: 学習して、その場で記録する
             points:
-              - text: タイマーで学習する
-              - text: 終わったら、集中と結果を選ぶ
-              - text: よかったこと・次への改善点を書く
-                note: Tips を作る材料になる
-          - title: 気づきを見返して、Tips を作る
+              - text: 「学習する」で時間と学習内容を決める。
+                note: 使う Tips も1つ選べます。
+              - text: タイマーで学習し、終わったら集中と結果をそれぞれ3択で選ぶ。
+              - text: 気づきを書き残す。
+                note: あとで書き写さずに済みます。
+          - title: 週末に、集中の答えごとに見返す
             points:
-              - text: よかったこと、次への改善点から自分だけの Tips を作成する
-                note: 1週間試して、自分の成功パターンにしていく
-              - text: 目標で使う Tips に設定する
-                note: 学習を始めるときに選べる
-          - title: 1週間試して、週末に振り返る
+              - text: 上部メニューの「目標」から|「1週間の学習記録」を開く。
+              - text: 集中の答えごとに、|使った Tips や|残しておいた気づきを読む。
+              - text: もう一度試したい工夫を見つける。
+                note: 例　学習の前に軽く運動する
+          - title: 工夫を Tips に登録し、次の学習で選ぶ
             points:
-              - text: 週のはじめに、試す Tips と良くしたい点を選ぶ
-              - text: いつもの学習で、Tips を選んで使う
-              - text: 週末に、変化を感じられたかを答える
-              - text: 前の週と比べた傾向を受け取る
-                note: 学習した日・集中・結果
-      trend:
-        title: 試した Tips が自分に効果があるか、学習の記録から確認できる。
-        body: Tips を使って良くしたい点（始めやすさ・集中・決めた内容への取り組み）を選ぶと、それに合わせて前週と今週の記録の違いが返ってくる。他人との比較も、連続日数の強制もない。
-        previous: 前週
-        current: 今週
-        items:
-          - label: 始めやすく、続けやすくしたい
-            phrase: 学習した日に、違いが見られます。
-            previous: 2日
-            current: 5日
-            previous_width: 40
-            current_width: 100
-          - label: 集中して取り組みたい
-            phrase: 「いつも以上に集中できた」回に、違いが見られます。
-            previous: 3回中1回
-            current: 3回中3回
-            previous_width: 33
-            current_width: 100
-          - label: 決めた内容に取り組みたい
-            phrase: 「決めた内容を超えて進められた」回に、違いが見られます。
-            previous: 3回中0回
-            current: 3回中2回
-            previous_width: 3
-            current_width: 67
+              - text: 上部メニューの|「Tipsを作る」で、|気づきの一覧を見ながら|名前を付けて登録する。
+                note: 例　学習の前に軽く運動する
+              - text: 目標の画面で|「この目標で使う Tips」に|入れる。
+              - text: 次の学習を始めるときに、|使いたい Tips を選ぶ。
+      reading:
+        title: 週末は、|集中できた日の気づきから。
+        focus_html: 学習後に選んだ%{focus}に応じて、
+        focus: 集中
+        group_html: 学習記録が%{group}に表示される。
+        group: 分類ごと
+        group_note: 自分で分類する必要はありません。
+        set_html: "%{tip} と残した%{insight}が、"
+        insight: 気づき
+        together: セットで並び、一緒に確認できる。
+      record_example:
+        label: 画面例
+        aria_label: "%{title}の画面例"
+        tip: 前日に迷った単語から始める
+        second:
+          date: "2026-12-24"
+          activity: 模試の解き直し
+          focus: 集中して取り組めた
       closing:
         title: 成果がすぐに出なくても、積み重ねた工夫は、あなたの学び方になります。
     terms:
       title: 利用規約
-      updated_at: "最終更新日: 2026年12月4日"
+      updated_at: "最終更新日: 2026年12月17日"
       intro: この利用規約（以下「本規約」）は、学習の記録と振り返りのサービス「マイ取説ラボ」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用する方は、本規約に同意したものとみなします。
       sections:
         - heading: 第1条 利用登録
           items:
-            - 本サービスの利用には、アカウント名・メールアドレス・パスワードの登録が必要です。
+            - 個人アカウントを作成するには、アカウント名・メールアドレス・パスワードの登録が必要です。
             - 登録する情報は、正確なものを入力してください。
-            - パスワードは、ご自身の責任で管理してください。第三者に使わせたり、貸したりしないでください。
+            - 個人アカウントのパスワードは、ご自身の責任で管理してください。第三者に使わせたり、貸したりしないでください。
+            - 運営者が公開する体験用アカウントは、新規登録なしでどなたでも利用できます。
+            - 体験用アカウントは利用者全員で共有します。入力した内容は他の利用者も閲覧・変更できるため、個人情報や機密情報は入力しないでください。
             - 次の場合は、運営者が登録をお断りすることがあります。登録した情報に誤りや虚偽があるとき、過去に本規約に違反したことがあるとき、そのほか運営者が登録を適当でないと判断したとき。
         - heading: 第2条 禁止事項
           body:
             - 次の行為をしないでください。
           items:
             - 法令または公序良俗に反する行為
-            - 他の人のアカウントを使う、または使おうとする行為
+            - 他の人の個人アカウントを使う、または使おうとする行為
             - 本サービスやサーバーに、不正にアクセスする行為、負荷をかける行為
             - 本サービスの運営を妨げる行為
             - 他の人の個人情報を、その人の同意なく入力する行為
@@ -259,119 +263,9 @@ ja:
       skills_title: この目標で使う Tips
       skills_description: 使う Tips を設定する
       skills_unavailable: 目標を設定すると、使う Tips を選べます
-      reflections_title: 週の振り返り
-      reflections_description: 1週間ごとに、使った Tips を振り返る
-      reflections_unavailable: 目標を決めると、週の振り返りを始められます
-  weekly_reflections:
-    flow:
-      choose: 選ぶ
-      choose_note: Tips と期待する変化
-      use: 1週間、使う
-      use_note: いつもの学習で
-      reflect: 週末に、振り返る
-      reflect_note: 感じられたかを答える
-    index:
-      title: 週の振り返り
-      review: 振り返る
-      current_week_empty: まだ決めていません
-      decide: 決める
-      week_suffix: の週
-      skill_label: 今週の Tips
-      expectation_label: 期待する変化
-      note_label: 具体的に
-      past_weeks_heading: これまでの週
-      past_weeks_empty: これまでの週は、まだありません
-      reflected: 振り返り済み
-      not_reflected: まだ振り返っていない
-      not_reflected_completed: 振り返っていない
-      completed_goal: 完了した目標
-    new:
-      title: 今週の Tips と期待する変化を決める
-      heading: この1週間に試す Tips を決めます
-      skill_question: 今週、どの Tips を試しますか？
-      choose_one: "%{count}つから1つ選ぶ"
-      skill_settings_link: この目標で使う Tips を選ぶ →
-      skills_empty: まだありません
-      expectation_question: どう変わってほしいですか？
-      note_label: 具体的には？
-      note_help: 任意・200字まで
-      note_placeholder: 例：学習中に、次に何をするかで迷いにくくしたい
-      submit: 決める
-      danger: この目標は既に完了しています
-    show:
-      title: 週の振り返り
-      skill_label: 今週の Tips
-      expectation_label: 期待する変化
-      note_label: 具体的に
-      study_heading: この週の記録
-      previous_week: 前週
-      current_week: 今週
-      no_previous_week: この目標は今週から始めました
-      scope_all: 学習全体
-      scope_skill: この Tips
-      study_count_label: 学習回数
-      study_days_label: 学習した日
-      selected_count_label: 選んだ回
-      unit_times: 回
-      unit_days: 日
-      breakdown_heading: この Tips を選んだ回のうち
-      focus_heading: 集中
-      challenge_heading: 結果
-      relevant: 期待する変化に関係
-      choose_one: "%{count}つから1つ選ぶ"
-      feeling_question: "『%{expectation}』という変化は、今週感じられましたか？"
-      feeling_question_undecided: "今週、『%{skill}』を使ってみて、変化は感じられましたか？"
-      comment_heading: 使ってみて、気づいたことは？
-      comment_help: 任意・200字まで
-      submit: 振り返る
-      review_heading: 振り返り
-      feeling_label: 実感
-      comment_label: ひと言
-      completed_notice: 完了した目標では、振り返りを残せません
-    create:
-      danger: この目標は既に完了しています
-  reviews:
-    show:
-      title: 週の振り返り
-      expectation_label: 期待する変化
-      previous_week: 前週
-      current_week: 今週
-      trends_heading: 記録から見つかった傾向
-      count_heading: 使った回数
-      list_button: 週の振り返りへ
-      verdicts:
-        changed: 記録に違いが見られます
-        unchanged: 大きな違いは見られません
-        too_few: 記録が少ないため比べていません
-        no_previous: 前週がないため比べていません
-        no_selection: 今週はこの Tips の記録がありません
-        in_progress: 週が終わってから比べます
-      trend_labels:
-        study_count: 学習回数
-        study_days: 学習した日
-        focus: 集中
-        challenge: 結果
-        study_count_and_days: 学習回数・日数
-      trends:
-        study_count:
-          changed: "この目標の学習は、前週（%{previous_period}）%{previous}回、今週（%{current_period}）%{current}回でした。"
-          unchanged: "この目標の学習は、前週も今週も%{current}回でした。"
-        study_days:
-          changed: "学習した日は、前週（%{previous_period}）%{previous}日、今週（%{current_period}）%{current}日でした。"
-          unchanged: "学習した日は、前週も今週も%{current}日でした。"
-        in_progress: "今週はまだ途中のため、学習回数・日数は週が終わってから前週と比べます。今週（%{period}）は、ここまで%{study_count}回・%{study_days}日です。"
-        no_previous: この目標は今週から始めたため、前週とは比べていません。
-        breakdown:
-          changed: "「%{skill}」を選んだ回の「%{option}」は、前週%{previous_total}回中%{previous_count}回、今週%{current_total}回中%{current_count}回でした。"
-          unchanged: "「%{skill}」を選んだ回の%{kind}は、前週（%{previous_total}回）と今週（%{current_total}回）で大きな違いはありませんでした。"
-          too_few: "「%{skill}」を選んだ回は、前週%{previous_total}回、今週%{current_total}回でした。どちらの週も3回以上あるときに、前週と比べます。"
-          no_selection: "%{kind}の様子は、この Tips を選んだ回があるときに前週と比べます。"
-      continuation:
-        selected: "「%{skill}」を今週は%{count}回選びました。"
-        not_selected: "今週は「%{skill}」を選んだ学習はありませんでした。"
-        total: "振り返りの対象にしてから、通算%{weeks}週・%{count}回です。"
-    update:
-      danger: 完了した目標では変更できません
+      histories_title: 1週間の学習記録
+      histories_description: 集中できた日の工夫や気づきを見返す
+      histories_unavailable: 目標を設定すると、学習記録を見返せます
   goal_skill_settings:
     create:
       danger: 完了した目標の Tips は変更できません
@@ -408,8 +302,9 @@ ja:
       destroy_confirm: "「%{name}」と、紐づく学習記録%{count}件を削除します。この操作は取り消せません。"
       destroy_confirm_without_records: "「%{name}」を削除します。この操作は取り消せません。"
       new_goal: 次の目標を設定する
-      reflections_title: 週の振り返り
-      reflections_description: 1週間ごとに、使った Tips を振り返る
+      histories_title: 1週間の学習記録
+      past_histories_title: 過去の学習記録
+      histories_description: 集中できた日の工夫や気づきを見返す
     edit:
       title: 目標を編集する
       submit: 更新する
@@ -467,16 +362,6 @@ ja:
       submit: 登録する
       all_tips: 作った Tips をすべて見る →
   enums:
-    weekly_reflection:
-      expectation:
-        easy_start: 始めやすく、続けやすくしたい
-        focus: 集中して取り組みたい
-        challenge: 決めた内容に取り組みたい
-        undecided: まだ決めていない
-      feeling:
-        felt: 感じられた
-        not_much: あまり感じられなかった
-        unsure: まだわからない
     goal:
       status:
         active: 進行中
@@ -514,10 +399,15 @@ ja:
     start_label: 学習を開始できた
   histories:
     index:
-      title: 学習履歴
-      duration_html: "予定%{planned}分 / 実際%{actual}分"
-      detail: 詳細
-      empty: 保存された学習記録はありません。
+      title: 1週間の学習記録
+      total_html: "学習 <b>%{count}</b>回"
+      count: "%{count}回"
+      empty: この週の学習記録はありません
+      week_switch: 週の切り替え
+      previous_week: 前の週
+      next_week: 次の週
+    record:
+      learning_skill: 使った Tips
     show:
       not_found: その学習記録は見つかりませんでした。
   study_records:

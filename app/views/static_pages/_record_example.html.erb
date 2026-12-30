@@ -1,0 +1,80 @@
+<%# 「1週間の学習記録」の見本。架空の例で、押せる要素は置かない %>
+<% first_date = Date.iso8601(t("static_pages.home.example.date")) %>
+<% second_date = Date.iso8601(t("static_pages.home.record_example.second.date")) %>
+<% week_start = first_date.beginning_of_week %>
+
+<div class="lp-week" role="group"
+     aria-label="<%= t("static_pages.home.record_example.aria_label", title: t("histories.index.title")) %>">
+  <span class="lp-example-label"><%= t("static_pages.home.record_example.label") %></span>
+  <div class="history-head">
+    <div class="history-title">
+      <h3><%= t("histories.index.title") %></h3>
+      <p class="history-total"><%= t("histories.index.total_html", count: 2) %></p>
+    </div>
+    <div class="history-picker">
+      <span class="btn btn-secondary"><%= t("histories.index.previous_week") %></span>
+      <span class="history-range"><%= l(week_start, format: :week_start) %>〜<%= l(week_start + 6, format: :record) %></span>
+      <span class="btn btn-secondary" aria-disabled="true"><%= t("histories.index.next_week") %></span>
+    </div>
+  </div>
+
+  <div class="history-group">
+    <div class="history-section-head">
+      <h4><%= t("static_pages.home.example.focus") %></h4>
+      <span class="history-count"><%= t("histories.index.count", count: 1) %></span>
+    </div>
+    <ul class="history-entries">
+      <li class="history-entry">
+        <time class="history-date" datetime="<%= first_date.iso8601 %>">
+          <b><%= l(first_date, format: :record) %></b><%= l(first_date, format: :weekday) %>
+        </time>
+        <div class="history-activity">
+          <p class="history-activity-label">
+            <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lp-book"/></svg>
+            <%= StudyRecord.human_attribute_name(:activity) %>
+          </p>
+          <h5><span class="history-activity-link"><%= t("static_pages.home.example.activity") %></span></h5>
+          <p class="history-tip">
+            <span class="history-tip-label">
+              <%= render "shared/bulb_icon", css_class: "history-icon" %>
+              <%= t("histories.record.learning_skill") %>
+            </span>
+            <%= t("static_pages.home.record_example.tip") %>
+          </p>
+        </div>
+        <dl class="history-notes">
+          <% %w[went_well to_improve].each do |kind| %>
+            <div class="history-note history-note-<%= kind.dasherize %>">
+              <dt>
+                <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lp-<%= kind.dasherize %>"/></svg>
+                <%= t("insight_tags.#{kind}") %>
+              </dt>
+              <dd><%= t("static_pages.home.example.#{kind}") %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </li>
+    </ul>
+  </div>
+
+  <div class="history-group">
+    <div class="history-section-head">
+      <h4><%= t("static_pages.home.record_example.second.focus") %></h4>
+      <span class="history-count"><%= t("histories.index.count", count: 1) %></span>
+    </div>
+    <ul class="history-entries">
+      <li class="history-entry">
+        <time class="history-date" datetime="<%= second_date.iso8601 %>">
+          <b><%= l(second_date, format: :record) %></b><%= l(second_date, format: :weekday) %>
+        </time>
+        <div class="history-activity">
+          <p class="history-activity-label">
+            <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lp-book"/></svg>
+            <%= StudyRecord.human_attribute_name(:activity) %>
+          </p>
+          <h5><span class="history-activity-link"><%= t("static_pages.home.record_example.second.activity") %></span></h5>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
