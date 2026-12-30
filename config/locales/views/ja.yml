@@ -522,11 +522,12 @@ ja:
       title: 1週間の学習記録
       total_html: "学習 <b>%{count}</b>回"
       count: "%{count}回"
-      learning_skill: 使った Tips
       empty: この週の学習記録はありません
       week_switch: 週の切り替え
       previous_week: 前の週
       next_week: 次の週
+    record:
+      learning_skill: 使った Tips
     show:
       not_found: その学習記録は見つかりませんでした。
   study_records:
