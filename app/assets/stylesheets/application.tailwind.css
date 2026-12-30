@@ -4554,6 +4554,19 @@
     line-height: 1.6;
   }
 
+  /* スマホではマウスを乗せられないので、下線は常に出す */
+  .history-activity-link {
+    color: var(--color-ink-900);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-control);
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+
+  .history-activity-link:hover {
+    color: var(--color-green-600);
+    text-decoration-color: currentColor;
+  }
+
   .history-activity-label,
   .history-tip-label {
     gap: 5px;
