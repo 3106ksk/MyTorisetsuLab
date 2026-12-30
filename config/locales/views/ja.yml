@@ -4,7 +4,6 @@ ja:
       record: "%-m/%-d"
       week_start: "%Y年 %-m/%-d"
       weekday: "（%a）"
-      record_weekday: "%-m/%-d（%a）"
       completed: "%Y年%-m月%-d日"
   time:
     formats:
@@ -266,116 +265,6 @@ ja:
       histories_title: 1週間の学習記録
       histories_description: 集中できた日の工夫や気づきを見返す
       histories_unavailable: 目標を設定すると、学習記録を見返せます
-  weekly_reflections:
-    flow:
-      choose: 選ぶ
-      choose_note: Tips と期待する変化
-      use: 1週間、使う
-      use_note: いつもの学習で
-      reflect: 週末に、振り返る
-      reflect_note: 感じられたかを答える
-    index:
-      title: 週の振り返り
-      review: 振り返る
-      current_week_empty: まだ決めていません
-      decide: 決める
-      week_suffix: の週
-      skill_label: 今週の Tips
-      expectation_label: 期待する変化
-      note_label: 具体的に
-      past_weeks_heading: これまでの週
-      past_weeks_empty: これまでの週は、まだありません
-      reflected: 振り返り済み
-      not_reflected: まだ振り返っていない
-      not_reflected_completed: 振り返っていない
-      completed_goal: 完了した目標
-    new:
-      title: 今週の Tips と期待する変化を決める
-      heading: この1週間に試す Tips を決めます
-      skill_question: 今週、どの Tips を試しますか？
-      choose_one: "%{count}つから1つ選ぶ"
-      skill_settings_link: この目標で使う Tips を選ぶ →
-      skills_empty: まだありません
-      expectation_question: どう変わってほしいですか？
-      note_label: 具体的には？
-      note_help: 任意・200字まで
-      note_placeholder: 例：学習中に、次に何をするかで迷いにくくしたい
-      submit: 決める
-      danger: この目標は既に完了しています
-    show:
-      title: 週の振り返り
-      skill_label: 今週の Tips
-      expectation_label: 期待する変化
-      note_label: 具体的に
-      study_heading: この週の記録
-      previous_week: 前週
-      current_week: 今週
-      no_previous_week: この目標は今週から始めました
-      scope_all: 学習全体
-      scope_skill: この Tips
-      study_count_label: 学習回数
-      study_days_label: 学習した日
-      selected_count_label: 選んだ回
-      unit_times: 回
-      unit_days: 日
-      breakdown_heading: この Tips を選んだ回のうち
-      focus_heading: 集中
-      challenge_heading: 結果
-      relevant: 期待する変化に関係
-      choose_one: "%{count}つから1つ選ぶ"
-      feeling_question: "『%{expectation}』という変化は、今週感じられましたか？"
-      feeling_question_undecided: "今週、『%{skill}』を使ってみて、変化は感じられましたか？"
-      comment_heading: 使ってみて、気づいたことは？
-      comment_help: 任意・200字まで
-      submit: 振り返る
-      review_heading: 振り返り
-      feeling_label: 実感
-      comment_label: ひと言
-      completed_notice: 完了した目標では、振り返りを残せません
-    create:
-      danger: この目標は既に完了しています
-  reviews:
-    show:
-      title: 週の振り返り
-      expectation_label: 期待する変化
-      previous_week: 前週
-      current_week: 今週
-      trends_heading: 記録から見つかった傾向
-      count_heading: 使った回数
-      list_button: 週の振り返りへ
-      verdicts:
-        changed: 記録に違いが見られます
-        unchanged: 大きな違いは見られません
-        too_few: 記録が少ないため比べていません
-        no_previous: 前週がないため比べていません
-        no_selection: 今週はこの Tips の記録がありません
-        in_progress: 週が終わってから比べます
-      trend_labels:
-        study_count: 学習回数
-        study_days: 学習した日
-        focus: 集中
-        challenge: 結果
-        study_count_and_days: 学習回数・日数
-      trends:
-        study_count:
-          changed: "この目標の学習は、前週（%{previous_period}）%{previous}回、今週（%{current_period}）%{current}回でした。"
-          unchanged: "この目標の学習は、前週も今週も%{current}回でした。"
-        study_days:
-          changed: "学習した日は、前週（%{previous_period}）%{previous}日、今週（%{current_period}）%{current}日でした。"
-          unchanged: "学習した日は、前週も今週も%{current}日でした。"
-        in_progress: "今週はまだ途中のため、学習回数・日数は週が終わってから前週と比べます。今週（%{period}）は、ここまで%{study_count}回・%{study_days}日です。"
-        no_previous: この目標は今週から始めたため、前週とは比べていません。
-        breakdown:
-          changed: "「%{skill}」を選んだ回の「%{option}」は、前週%{previous_total}回中%{previous_count}回、今週%{current_total}回中%{current_count}回でした。"
-          unchanged: "「%{skill}」を選んだ回の%{kind}は、前週（%{previous_total}回）と今週（%{current_total}回）で大きな違いはありませんでした。"
-          too_few: "「%{skill}」を選んだ回は、前週%{previous_total}回、今週%{current_total}回でした。どちらの週も3回以上あるときに、前週と比べます。"
-          no_selection: "%{kind}の様子は、この Tips を選んだ回があるときに前週と比べます。"
-      continuation:
-        selected: "「%{skill}」を今週は%{count}回選びました。"
-        not_selected: "今週は「%{skill}」を選んだ学習はありませんでした。"
-        total: "振り返りの対象にしてから、通算%{weeks}週・%{count}回です。"
-    update:
-      danger: 完了した目標では変更できません
   goal_skill_settings:
     create:
       danger: 完了した目標の Tips は変更できません
@@ -472,16 +361,6 @@ ja:
       submit: 登録する
       all_tips: 作った Tips をすべて見る →
   enums:
-    weekly_reflection:
-      expectation:
-        easy_start: 始めやすく、続けやすくしたい
-        focus: 集中して取り組みたい
-        challenge: 決めた内容に取り組みたい
-        undecided: まだ決めていない
-      feeling:
-        felt: 感じられた
-        not_much: あまり感じられなかった
-        unsure: まだわからない
     goal:
       status:
         active: 進行中
