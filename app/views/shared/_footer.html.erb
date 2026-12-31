@@ -1,7 +1,11 @@
 <footer class="footer">
-  <nav aria-label="規約とポリシー">
+  <nav aria-label="規約・ポリシー・お問い合わせ">
     <%= link_to t(".terms"), terms_path %>
     <%= link_to t(".privacy"), privacy_path %>
+    <%= link_to t(".feedback"),
+          "https://docs.google.com/forms/d/e/1FAIpQLScI-k6PiZNosQBhId0njt_VL01FY3v_UfI6YvvyIG70975HsA/viewform",
+          target: "_blank",
+          rel: "noopener" %>
   </nav>
   <p><%= t(".signature") %></p>
 </footer>

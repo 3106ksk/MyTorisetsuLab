@@ -1,6 +1,6 @@
 # マイ取説ラボ
 
-![マイ取説ラボ](public/ogp.png)
+https://github.com/user-attachments/assets/182a6a53-f871-425e-bb3a-202d82ac9f98
 
 **集中できた日の工夫を、来週も使える Tips に。**
 
@@ -30,6 +30,8 @@
 3. 「Tipsを作る」で、その工夫に名前を付けて登録する（例：学習の前に軽く運動する）
 4. 「目標」の「この目標で使う Tips」に入れる
 5. 「学習する」で「5分」とその Tips を選び、学習内容に「英単語の復習」と入力して始める。途中で終了できるので、学習後の評価と気づきの記録もすぐに試せる
+
+使ってみて分かりにくかったところや感想は、[ご意見・お問い合わせフォーム](https://docs.google.com/forms/d/e/1FAIpQLScI-k6PiZNosQBhId0njt_VL01FY3v_UfI6YvvyIG70975HsA/viewform)から送れます。ログインは要りません。
 
 ---
 
