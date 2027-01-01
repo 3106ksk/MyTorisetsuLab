@@ -10,11 +10,11 @@ https://github.com/user-attachments/assets/182a6a53-f871-425e-bb3a-202d82ac9f98
 
 学習を続けているのに、期待した成果が出なかったり続かなかったりして、モチベーションを保てず自己嫌悪を感じてしまう。そんな人に向けて、学習の成果ではなく「学習に取り組んだこと」と、学習後の気づき（よかったこと・次への改善点）を残します。週末は「1週間の学習記録」で、集中できた日に何をしていたかを見返し、もう一度使いたい工夫を Tips にして、次の学習で使います。自分に合った学び方を育てていくためのアプリです。
 
-- サービス URL：https://trace-the-effort.onrender.com/
+- サービス URL：https://mytorisetsu-lab.com/
 
 ## 新規登録なしで試す
 
-[ログイン画面](https://trace-the-effort.onrender.com/users/sign_in)で、次の体験用アカウントを使えます。
+[ログイン画面](https://mytorisetsu-lab.com/users/sign_in)で、次の体験用アカウントを使えます。
 
 | 項目 | 入力内容 |
 | --- | --- |
