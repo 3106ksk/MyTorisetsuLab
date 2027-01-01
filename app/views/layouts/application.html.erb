@@ -25,7 +25,7 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body class="app-layout">
+  <body class="app-layout" data-analytics-page-name="<%= analytics_page_name %>" data-analytics-page-path="<%= analytics_page_path %>">
     <%= render "shared/header" %>
 
     <main>
