@@ -19,6 +19,12 @@
             <% end %>
           </ul>
         <% end %>
+        <% section[:notes]&.each do |note| %>
+          <p style="margin-top: var(--space-3)"><%= note %></p>
+        <% end %>
+        <% section[:links]&.each do |link| %>
+          <p style="margin-top: var(--space-3)"><%= link[:before] %><%= link_to link[:label], link[:url], target: "_blank", rel: "noopener" %><%= link[:after] %></p>
+        <% end %>
       </section>
     <% end %>
   </article>

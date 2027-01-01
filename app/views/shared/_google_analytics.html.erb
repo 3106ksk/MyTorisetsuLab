@@ -1,0 +1,9 @@
+<% if ENV["GA_MEASUREMENT_ID"].present? %>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=<%= ENV["GA_MEASUREMENT_ID"] %>"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("set", "send_page_view", false);
+    gtag("js", new Date());
+  </script>
+<% end %>
