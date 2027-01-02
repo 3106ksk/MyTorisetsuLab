@@ -19,26 +19,8 @@
           focus_option: 集中
           challenge_option: 結果
           study_record_id: 学習記録
-        weekly_reflection:
-          learning_skill: 今週の Tips
-          learning_skill_id: 今週の Tips
-          expectation: 期待する変化
-          expectation_note: 期待する変化の具体的な内容
-          feeling: 実感
-          comment: ひと言
       errors:
         models:
-          weekly_reflection:
-            attributes:
-              # 属性名「今週の Tips」のあとに空白を入れるため、先頭の空白を残す
-              learning_skill:
-                required: " を選んでください"
-              learning_skill_id:
-                not_in_goal_settings: " は、この目標で使う Tips から選んでください"
-              expectation:
-                inclusion: を選んでください
-              feeling:
-                blank: を選んでください
           study_record:
             attributes:
               learning_skill_id:

@@ -42,7 +42,6 @@ RSpec.describe DemoAccountReset do
 
   def create_data_for(user)
     setting = create(:goal_skill_setting, goal: create(:goal, user: user, created_at: 1.month.ago))
-    create(:weekly_reflection, goal: setting.goal, learning_skill: setting.learning_skill)
     evaluated = create(:study_record, user: user, goal: setting.goal, learning_skill: setting.learning_skill,
                                       status: :evaluated, rank: "a")
     create(:evaluation, study_record: evaluated, focus_option: FocusOption.first, challenge_option: ChallengeOption.first)
